@@ -1,0 +1,38 @@
+{
+  "name": "@3analytics/pv-signal",
+  "version": "0.1.0",
+  "description": "Disproportionality statistics (PRR, ROR, chi-square, IC) for drug, vaccine and device safety signals. Zero dependencies.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "pharmacovigilance",
+    "signal-detection",
+    "prr",
+    "ror",
+    "drug-safety"
+  ],
+  "homepage": "https://3analytics.com",
+  "author": "3Analytics",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
