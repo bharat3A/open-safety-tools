@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Safety Toolkit by 3Analytics</title>
+<meta name="description" content="Free open-source tools for drug and device safety: signal statistics on live openFDA data, IMDRF code checks and adverse event triage.">
+<link rel="stylesheet" href="pico.min.css">
+<style>
+:root[data-theme=light],:root{--pico-font-size:100%;--pico-primary:#0b6e6e;--pico-primary-background:#0b6e6e;--pico-primary-border:#0b6e6e;--pico-primary-hover:#084f4f;--pico-primary-hover-background:#084f4f;--pico-primary-hover-border:#084f4f;--pico-primary-focus:rgba(11,110,110,.25);--pv-chat-color:#0b6e6e}
+h1{margin:0;font-size:1.6rem}h2{font-size:1.25rem;margin-bottom:.4rem}
+body>header{border-bottom:1px solid #d5dedd;padding:1.2rem 0}
+body>footer{padding-bottom:5rem}
+[role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+[role=tab]{width:auto;margin:0;padding:.5rem 1rem;background:transparent;color:var(--pico-primary);border-color:#b9cccb}
+[role=tab][aria-selected=true]{background:var(--pico-primary);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:#d5dedd;border:1px solid #d5dedd;margin:1rem 0}
+.stats div{background:#fff;padding:.8rem 1rem}.stats dt{font-size:.8rem;color:#52615f}.stats dd{margin:0;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.note{font-size:.875rem;color:#52615f}.chart{position:relative;height:340px}
+.warn{border-left:4px solid #b45309;padding:.5rem 1rem;background:#fff8ec}
+</style>
+</head>
+<body>
+<header><div class="container"><h1>Safety Toolkit</h1><p style="margin:0">Free, open-source tools for drug and device safety teams, by <a href="https://3analytics.com">3Analytics</a></p></div></header>
+<main class="container">
+<div role="tablist" aria-label="Tools">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true">Signals</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">IMDRF codes</button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Text triage</button>
+</div>
+
+<section role="tabpanel" id="p1" aria-labelledby="t1">
+<h2>Check a drug and event pair</h2>
+<p>Counts come live from FDA adverse event reports through openFDA.</p>
+<form id="sig" class="grid">
+<label>Drug<input name="drug" value="metformin" required maxlength="80"></label>
+<label>Reaction (MedDRA term)<input name="event" value="lactic acidosis" required maxlength="80"></label>
+<div><span aria-hidden="true">&nbsp;</span><button>Check signal</button></div>
+</form>
+<div id="sigout" aria-live="polite"></div>
+<div class="chart" hidden id="chartbox"><canvas id="chart" role="img" aria-label="Bar chart of the most reported reactions for this drug"></canvas></div>
+<p class="note">Reports can be incomplete, duplicated or unrelated to the drug. A statistical signal does not show that the drug caused the event.</p>
+</section>
+
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<h2>Check IMDRF codes</h2>
+<p>Paste codes from Annexes A to G, separated by spaces, commas or new lines.</p>
+<form id="imd"><textarea name="codes" rows="4" aria-label="IMDRF codes">A0101, A010201, E0102, F02, X99</textarea><button>Check codes</button></form>
+<div id="imdout" aria-live="polite"></div>
+<p class="note">Checks the format only, not whether a code is in the current IMDRF release. Not endorsed by IMDRF.</p>
+</section>
+
+<section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<h2>Score a sentence</h2>
+<p>A tiny demo model scores whether text describes an adverse event. It runs in your browser; the text is not sent anywhere.</p>
+<form id="ae"><textarea name="text" rows="3" aria-label="Text to score" maxlength="2000">My mother developed a rash after taking the tablet.</textarea><button>Score text</button></form>
+<div id="aeout" aria-live="polite"></div>
+<p class="note">This model missed 9 of 20 events in our small test. Never use it to decide what gets reported.</p>
+</section>
+</main>
+<footer class="container note">Demo and research use only. Not validated for GxP use and not medical advice. MIT licensed; built with Pico CSS and Chart.js, credited in <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>.</footer>
+<pv-chat heading="Toolkit help" greeting="Ask me about signals, IMDRF codes or the triage model."></pv-chat>
+<script src="chart.umd.min.js"></script><script type="module" src="app.js"></script>
+</body></html>
