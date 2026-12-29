@@ -1,0 +1,40 @@
+{
+  "name": "@3analytics/pv-chat-widget",
+  "version": "0.1.0",
+  "description": "Drop-in chatbot web component that flags messages that may describe an adverse event. Zero dependencies.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chatbot",
+    "web-component",
+    "pharmacovigilance",
+    "adverse-event"
+  ],
+  "homepage": "https://3analytics.com",
+  "author": "3Analytics",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
