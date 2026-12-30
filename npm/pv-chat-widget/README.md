@@ -1,3 +1,5 @@
+![3Analytics: a chatbot that flags possible events](https://raw.githubusercontent.com/bharat3A/open-safety-tools/main/assets/pv-chat-widget.png)
+
 # @3analytics/pv-chat-widget
 
 A small chatbot web component for life-science websites. It works in any framework, has no dependencies, and raises an event when a message may describe an adverse event.
@@ -27,3 +29,12 @@ Set the color with the CSS variable `--pv-chat-color` and the safety message wit
 The adverse event check is an English keyword match. It misses some events and over-flags others, so it **does not replace your safety intake process**. The widget stores and sends nothing by itself; never put an API key in browser code.
 
 MIT, by [3Analytics](https://3analytics.com).
+
+## More from 3Analytics
+
+- [Safety Toolkit live demo](https://bharat3a.github.io/open-safety-tools/web/)
+- [All open-source tools](https://github.com/bharat3A/open-safety-tools)
+- Products: [Signal Management](https://3analytics.com/signals/), [BioMed Literature](https://3analytics.com/bio-med-literature/), [IMDRF Coding](https://3analytics.com/imdrf/) and [RegIntel](https://3analytics.com/regintel/)
+- [Contact us](https://3analytics.com/contact/)
+
+The 3Analytics name and logo belong to 3Analytics and are not covered by the MIT license.
