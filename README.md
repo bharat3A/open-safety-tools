@@ -16,7 +16,9 @@ Small, free building blocks for drug, vaccine and medical device safety.
 
 **Live demo:** https://huggingface.co/spaces/bharat3analytics/safety-toolkit
 
-The npm and PyPI packages are not published yet. Until they are, use the source in each folder.
+**Python:** `pip install 3analytics-ae-triage` ([PyPI](https://pypi.org/project/3analytics-ae-triage/))
+
+The npm packages are not published yet. Until they are, use the source in each folder.
 
 These are demos and building blocks, not 3Analytics' commercial products, and are not validated for GxP use.
 
