@@ -4,6 +4,8 @@ language: en
 pipeline_tag: text-classification
 tags: [pharmacovigilance, adverse-event, drug-safety, logistic-regression]
 ---
+![ae-triage-tiny: a tiny adverse event text classifier](banner.svg)
+
 # ae-triage-tiny
 
 A 2 KB baseline that scores whether an English sentence describes an adverse event. Logistic regression over words and word pairs, stored as plain JSON.
