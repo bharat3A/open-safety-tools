@@ -11,6 +11,7 @@ Small, free building blocks for drug, vaccine and medical device safety.
 | `@3analytics/pv-chat-widget` | Chatbot web component with an adverse event flag | `npm/pv-chat-widget` |
 | `3analytics-ae-triage` | Adverse event classifier and triage agent (Python) | `python` |
 | `ae-triage-tiny` | The classifier's model card, weights and training script | `model` |
+| MCP server | Lets AI assistants use the signal, IMDRF and triage tools | `mcp` |
 | Safety Toolkit | Web app that puts the tools together on live openFDA data | `web` |
 
 **Live demo:** https://huggingface.co/spaces/bharat3analytics/safety-toolkit
