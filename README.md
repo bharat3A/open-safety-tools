@@ -1,3 +1,5 @@
+![Open safety tools: free building blocks for drug and device safety](banner.svg)
+
 # 3Analytics open source
 
 Small, free building blocks for drug, vaccine and medical device safety.
