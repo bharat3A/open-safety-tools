@@ -15,6 +15,13 @@ tabs.forEach((t, i) => {
   t.onkeydown = (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { const n = tabs[(i + s + tabs.length) % tabs.length]; pick(n); n.focus(); } };
 });
 
+// Example buttons fill the form and run it
+document.querySelectorAll('.try button').forEach((b) => b.onclick = () => {
+  const f = $('#' + b.dataset.form), fields = f.querySelectorAll('input,textarea');
+  b.dataset.v.split('|').forEach((v, i) => { fields[i].value = v; });
+  f.requestSubmit();
+});
+
 // Signals
 const API = 'https://api.fda.gov/drug/event.json';
 async function fda(params) {

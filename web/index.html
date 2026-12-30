@@ -14,14 +14,23 @@ body>footer{padding-bottom:5rem}
 [role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
 [role=tab]{width:auto;margin:0;padding:.5rem 1rem;background:transparent;color:var(--pico-primary);border-color:#b9cccb}
 [role=tab][aria-selected=true]{background:var(--pico-primary);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:#d5dedd;border:1px solid #d5dedd;margin:1rem 0}
-.stats div{background:#fff;padding:.8rem 1rem}.stats dt{font-size:.8rem;color:#52615f}.stats dd{margin:0;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:#d5dedd;border:1px solid #d5dedd;margin:1rem 0}
+.stats div{flex:1 1 140px;background:#fff;padding:.8rem 1rem}.stats dt{font-size:.8rem;color:#52615f}.stats dd{margin:0;font-size:1.35rem;font-variant-numeric:tabular-nums}
 .note{font-size:.875rem;color:#52615f}.chart{position:relative;height:340px}
 .warn{border-left:4px solid #b45309;padding:.5rem 1rem;background:#fff8ec}
+.hero{background:#0a3d3d url(hero.svg) right center/auto 100% no-repeat;color:#fff;border:0;padding:3.2rem 0}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;max-width:15ch;margin-bottom:.7rem}
+.hero p{margin:0;max-width:38ch;color:#dcecea}.hero a{color:#fff}
+main{padding-top:1.5rem}
+.tool{display:grid;grid-template-columns:72px 1fr;gap:1.1rem;align-items:center;margin-bottom:1.4rem}.tool p{margin:0}
+.tool svg{width:72px;height:72px;background:#e3f0ee;border-radius:14px;fill:none;stroke:#0b6e6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tool .hot{stroke:#b45309}
+.try{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1.2rem;font-size:.9rem}
+.try button{width:auto;margin:0;padding:.3rem .8rem;font-size:.875rem;background:#fff;color:#0b6e6e;border:1px solid #b9cccb;border-radius:99px}.try button:hover{background:#e3f0ee}
+@media(max-width:760px){.hero{background-image:linear-gradient(rgba(10,61,61,.82),rgba(10,61,61,.82)),url(hero.svg);background-size:cover;padding:2.2rem 0}}
 </style>
 </head>
 <body>
-<header><div class="container"><h1>Safety Toolkit</h1><p style="margin:0">Free, open-source tools for drug and device safety teams, by <a href="https://3analytics.com">3Analytics</a></p></div></header>
+<header class="hero"><div class="container"><h1>Find the signal in safety data</h1><p>Free, open-source tools for drug and device safety teams, by <a href="https://3analytics.com">3Analytics</a></p></div></header>
 <main class="container">
 <div role="tablist" aria-label="Tools">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Signals</button>
@@ -30,8 +39,8 @@ body>footer{padding-bottom:5rem}
 </div>
 
 <section role="tabpanel" id="p1" aria-labelledby="t1">
-<h2>Check a drug and event pair</h2>
-<p>Counts come live from FDA adverse event reports through openFDA.</p>
+<div class="tool"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 56h44M21 56V42M31 56V46M51 56V44"/><path class="hot" d="M41 56V18"/></svg><div><h2>Check a drug and event pair</h2><p>Counts come live from FDA adverse event reports through openFDA.</p></div></div>
+<div class="try"><span>Try an example:</span><button type="button" data-form="sig" data-v="metformin|lactic acidosis">Metformin, lactic acidosis</button><button type="button" data-form="sig" data-v="atorvastatin|rhabdomyolysis">Atorvastatin, rhabdomyolysis</button><button type="button" data-form="sig" data-v="lisinopril|angioedema">Lisinopril, angioedema</button></div>
 <form id="sig" class="grid">
 <label>Drug<input name="drug" value="metformin" required maxlength="80"></label>
 <label>Reaction (MedDRA term)<input name="event" value="lactic acidosis" required maxlength="80"></label>
@@ -43,16 +52,16 @@ body>footer{padding-bottom:5rem}
 </section>
 
 <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-<h2>Check IMDRF codes</h2>
-<p>Paste codes from Annexes A to G, separated by spaces, commas or new lines.</p>
+<div class="tool"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="13" y="19" width="46" height="34" rx="7"/><path class="hot" d="M21 37h8l4-9 7 17 4-8h7"/></svg><div><h2>Check IMDRF codes</h2><p>Paste codes from Annexes A to G, separated by spaces, commas or new lines.</p></div></div>
+<div class="try"><span>Try an example:</span><button type="button" data-form="imd" data-v="A01, A0101, A010101">One code, three levels</button><button type="button" data-form="imd" data-v="A0101 E0102 F02 C01 D02 G04">Mixed annexes</button><button type="button" data-form="imd" data-v="A1, H01, A01020304">Codes with errors</button></div>
 <form id="imd"><textarea name="codes" rows="4" aria-label="IMDRF codes">A0101, A010201, E0102, F02, X99</textarea><button>Check codes</button></form>
 <div id="imdout" aria-live="polite"></div>
 <p class="note">Checks the format only, not whether a code is in the current IMDRF release. Not endorsed by IMDRF.</p>
 </section>
 
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-<h2>Score a sentence</h2>
-<p>A tiny demo model scores whether text describes an adverse event. It runs in your browser; the text is not sent anywhere.</p>
+<div class="tool"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 18h44v30H34l-10 9v-9H14z"/><path class="hot" d="M23 28h26"/><path d="M23 38h16"/></svg><div><h2>Score a sentence</h2><p>A tiny demo model scores whether text describes an adverse event. It runs in your browser; the text is not sent anywhere.</p></div></div>
+<div class="try"><span>Try an example:</span><button type="button" data-form="ae" data-v="The patient suffered chest pain following the injection.">Event after injection</button><button type="button" data-form="ae" data-v="The pump malfunctioned and she fainted.">Device problem</button><button type="button" data-form="ae" data-v="What is the price of the inhaler?">Not an event</button></div>
 <form id="ae"><textarea name="text" rows="3" aria-label="Text to score" maxlength="2000">My mother developed a rash after taking the tablet.</textarea><button>Score text</button></form>
 <div id="aeout" aria-live="polite"></div>
 <p class="note">This model missed 9 of 20 events in our small test. Never use it to decide what gets reported.</p>
