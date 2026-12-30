@@ -4,11 +4,11 @@
 <g id="tab"><circle r="24"/><path d="M-17 -17L17 17"/></g>
 <g id="vial"><path d="M-11 -30h22v9h-22zM-15 -21h30v45a6 6 0 0 1-6 6h-18a6 6 0 0 1-6-6zM-15 2h30"/></g>
 <g id="dev"><rect x="-27" y="-21" width="54" height="42" rx="8"/><path d="M-18 1h9l5-11 8 20 5-9h9"/></g>
-<pattern id="p" width="200" height="200" patternUnits="userSpaceOnUse"><g fill="none" stroke="#4d9490" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<pattern id="p" width="200" height="200" patternUnits="userSpaceOnUse"><g fill="none" stroke="#575757" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <use href="#cap" transform="translate(50 50) rotate(40)"/><use href="#dev" x="150" y="50"/><use href="#vial" x="50" y="150"/><use href="#tab" x="150" y="150"/></g></pattern>
-<linearGradient id="f"><stop offset=".3" stop-color="#0a3d3d"/><stop offset=".62" stop-color="#0a3d3d" stop-opacity="0"/></linearGradient>
+<linearGradient id="f"><stop offset=".3" stop-color="#0e0e0e"/><stop offset=".62" stop-color="#0e0e0e" stop-opacity="0"/></linearGradient>
 </defs>
-<rect width="1280" height="400" fill="#0a3d3d"/><rect width="1280" height="400" fill="url(#p)"/><rect width="1280" height="400" fill="url(#f)"/>
-<circle cx="1050" cy="250" r="88" fill="#0a3d3d"/><circle cx="1050" cy="250" r="78" fill="none" stroke="#f2b134" stroke-width="4"/>
-<g transform="translate(1050 250) rotate(40) scale(1.55)" stroke="#f2b134" stroke-width="2.5" fill="none"><path d="M-13 0v-17a13 13 0 0 1 26 0v17z" fill="#f2b134"/><use href="#cap"/></g>
+<rect width="1280" height="400" fill="#0e0e0e"/><rect width="1280" height="400" fill="url(#p)"/><rect width="1280" height="400" fill="url(#f)"/>
+<circle cx="1050" cy="250" r="88" fill="#0e0e0e"/><circle cx="1050" cy="250" r="78" fill="none" stroke="#ed193f" stroke-width="4"/>
+<g transform="translate(1050 250) rotate(40) scale(1.55)" stroke="#ed193f" stroke-width="2.5" fill="none"><path d="M-13 0v-17a13 13 0 0 1 26 0v17z" fill="#ed193f"/><use href="#cap"/></g>
 </svg>

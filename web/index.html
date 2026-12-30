@@ -3,35 +3,57 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Safety Toolkit by 3Analytics</title>
-<meta name="description" content="Free open-source tools for drug and device safety: signal statistics on live openFDA data, IMDRF code checks and adverse event triage.">
+<title>3Analytics Safety Toolkit: free tools for drug and device safety</title>
+<meta name="description" content="Free, open-source safety tools from 3Analytics: signal statistics on live openFDA data, IMDRF code checks and adverse event triage.">
 <link rel="stylesheet" href="pico.min.css">
 <style>
-:root[data-theme=light],:root{--pico-font-size:100%;--pico-primary:#0b6e6e;--pico-primary-background:#0b6e6e;--pico-primary-border:#0b6e6e;--pico-primary-hover:#084f4f;--pico-primary-hover-background:#084f4f;--pico-primary-hover-border:#084f4f;--pico-primary-focus:rgba(11,110,110,.25);--pv-chat-color:#0b6e6e}
-h1{margin:0;font-size:1.6rem}h2{font-size:1.25rem;margin-bottom:.4rem}
-body>header{border-bottom:1px solid #d5dedd;padding:1.2rem 0}
-body>footer{padding-bottom:5rem}
-[role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
-[role=tab]{width:auto;margin:0;padding:.5rem 1rem;background:transparent;color:var(--pico-primary);border-color:#b9cccb}
-[role=tab][aria-selected=true]{background:var(--pico-primary);color:#fff}
-.stats{display:flex;flex-wrap:wrap;gap:1px;background:#d5dedd;border:1px solid #d5dedd;margin:1rem 0}
-.stats div{flex:1 1 140px;background:#fff;padding:.8rem 1rem}.stats dt{font-size:.8rem;color:#52615f}.stats dd{margin:0;font-size:1.35rem;font-variant-numeric:tabular-nums}
-.note{font-size:.875rem;color:#52615f}.chart{position:relative;height:340px}
-.warn{border-left:4px solid #b45309;padding:.5rem 1rem;background:#fff8ec}
-.hero{background:#0a3d3d url(hero.svg) right center/auto 100% no-repeat;color:#fff;border:0;padding:3.2rem 0}
-.hero h1{color:#fff;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;max-width:15ch;margin-bottom:.7rem}
-.hero p{margin:0;max-width:38ch;color:#dcecea}.hero a{color:#fff}
-main{padding-top:1.5rem}
-.tool{display:grid;grid-template-columns:72px 1fr;gap:1.1rem;align-items:center;margin-bottom:1.4rem}.tool p{margin:0}
-.tool svg{width:72px;height:72px;background:#e3f0ee;border-radius:14px;fill:none;stroke:#0b6e6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tool .hot{stroke:#b45309}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@6.0.1/files/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/lato@6.0.1/files/lato-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/lato@6.0.1/files/lato-latin-700-normal.woff2) format("woff2")}
+:root[data-theme=light],:root{--red:#ed193f;--deep:#c8102f;--ink:#242424;--pico-font-family:Lato,Arial,Helvetica,sans-serif;--pico-font-size:100%;--pico-border-radius:0;--pico-color:#54595f;--pico-primary:var(--deep);--pico-primary-background:var(--deep);--pico-primary-border:var(--deep);--pico-primary-underline:rgba(200,16,47,.4);--pico-primary-hover:#a00c25;--pico-primary-hover-background:#a00c25;--pico-primary-hover-border:#a00c25;--pico-primary-focus:rgba(237,25,63,.25);--pv-chat-color:#c8102f}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;color:var(--ink)}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.6rem}h3{font-size:1.1rem;margin-bottom:.4rem}
+.top{background:#000;padding:.4rem 0;font-size:.85rem}.top .container{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;justify-content:flex-end}.top a{color:#ddd;text-decoration:none}.top a:hover{color:#fff}
+.bar{background:#1f1f1f;position:sticky;top:0;z-index:50;padding:.6rem 0}.bar .container{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap}
+.bar img{display:block;width:172px;height:auto}.links{display:flex;gap:1.5rem;align-items:center}.links a{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem}.links a:hover{color:#ff8398}
+.btn{display:inline-block;padding:.7rem 1.4rem;font-weight:700;text-decoration:none;background:var(--deep);color:#fff!important;border:2px solid var(--deep)}.btn:hover{background:#a00c25;border-color:#a00c25}.btn.line{background:transparent;border-color:#fff}.btn.line:hover{background:#fff;color:#1f1f1f!important}.btn.dark{background:#1f1f1f;border-color:#1f1f1f}.btn.dark:hover{background:#000}
+.hero{background:#0e0e0e url(hero.svg) right center/auto 100% no-repeat;padding:clamp(3rem,8vw,5.5rem) 0}
+.hero h1{margin:0;color:var(--red);font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.05;text-transform:uppercase}
+.hero .sub{color:#fff;font-weight:700;font-size:clamp(1rem,2.4vw,1.35rem);letter-spacing:.22em;text-transform:uppercase;margin:.7rem 0 1.2rem}
+.hero .lead{color:#d6d6d6;max-width:42ch;margin-bottom:1.6rem}.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.band{padding:clamp(2.5rem,6vw,4rem) 0}.grey{background:#f7f7f7}.band>.container>p{max-width:65ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem;margin-top:1.6rem}
+.card{background:#fff;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.1);display:flex;flex-direction:column}.card p{flex:1;margin-bottom:1rem}.card a{font-weight:700}
+.card svg{width:44px;height:44px;margin-bottom:.9rem;fill:none;stroke:#242424;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.hot{stroke:var(--red)!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem 3rem;margin-top:1rem}.two p{margin:0}
+.call{background:var(--deep);padding:2.4rem 0}.call .container{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}.call h2{color:#fff;margin:0 0 .3rem}.call p{color:#fff;margin:0}
+table.pk td,table.pk th{vertical-align:top}
+[role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.4rem 0}
+[role=tab]{width:auto;margin:0;padding:.55rem 1.1rem;background:#fff;color:var(--ink);border-color:#bbb;font-weight:700}
+[role=tab]:hover{background:#eee;color:var(--ink);border-color:#999}[role=tab][aria-selected=true]{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+[role=tabpanel]{background:#fff;padding:clamp(1rem,3vw,2rem);box-shadow:0 2px 10px rgba(0,0,0,.1);margin:0}[role=tabpanel] h2{font-size:1.25rem;margin:0 0 .2rem}
+.tool{display:grid;grid-template-columns:64px 1fr;gap:1.1rem;align-items:center;margin-bottom:1.3rem}.tool p{margin:0}
+.tool svg{width:64px;height:64px;background:#1f1f1f;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .try{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1.2rem;font-size:.9rem}
-.try button{width:auto;margin:0;padding:.3rem .8rem;font-size:.875rem;background:#fff;color:#0b6e6e;border:1px solid #b9cccb;border-radius:99px}.try button:hover{background:#e3f0ee}
-@media(max-width:760px){.hero{background-image:linear-gradient(rgba(10,61,61,.82),rgba(10,61,61,.82)),url(hero.svg);background-size:cover;padding:2.2rem 0}}
+.try button{width:auto;margin:0;padding:.3rem .8rem;font-size:.875rem;background:#fff;color:var(--deep);border:1px solid var(--deep)}.try button:hover{background:var(--deep);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:#ddd;border:1px solid #ddd;margin:1rem 0}.stats div{flex:1 1 140px;background:#fff;padding:.8rem 1rem}.stats dt{font-size:.85rem}.stats dd{margin:0;font-size:1.35rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:.875rem}.chart{position:relative;height:340px}.warn{border-left:4px solid var(--red);padding:.6rem 1rem;background:#fdf0f2;color:var(--ink)}
+.foot{background:#000;color:#ccc;padding:3rem 0 6rem}.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2rem}.foot h3{color:#fff;font-size:.95rem}.foot a{color:#ccc;text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}.foot ul{padding:0;margin:0}.foot li{list-style:none;margin-bottom:.5rem}.foot img{width:230px;height:auto;margin-bottom:1rem}.foot address{margin:0;line-height:1.9}.foot .legal{border-top:1px solid #333;margin-top:2rem;padding-top:1.2rem;font-size:.85rem}.foot .legal a{text-decoration:underline}
+@media(max-width:760px){.hero{background-image:linear-gradient(rgba(14,14,14,.8),rgba(14,14,14,.8)),url(hero.svg);background-size:cover}.bar{position:static}.links{gap:1.1rem;flex-wrap:wrap}.hero .sub{letter-spacing:.14em}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="container"><h1>Find the signal in safety data</h1><p>Free, open-source tools for drug and device safety teams, by <a href="https://3analytics.com">3Analytics</a></p></div></header>
-<main class="container">
+<div class="top"><div class="container"><a href="tel:+17329100096">+1-732-910-0096</a><a href="mailto:contact@3analytics.com">contact@3analytics.com</a><a href="https://www.linkedin.com/company/3analytics">LinkedIn</a></div></div>
+<header class="bar"><div class="container"><a href="https://3analytics.com/"><img src="logo.png" width="391" height="93" alt="3Analytics, Saving Lives"></a>
+<nav class="links" aria-label="Main"><a href="#tools">Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#code">Code</a></nav></div></header>
+<main style="padding:0">
+<section class="hero"><div class="container"><h1>Find the signal</h1><p class="sub">in safety data</p>
+<p class="lead">Free, open-source tools from 3Analytics for teams that watch over drugs, vaccines and medical devices.</p>
+<div class="acts"><a class="btn" href="#tools">Try the tools</a><a class="btn line" href="https://github.com/bharat3A/open-safety-tools">See the code</a></div></div></section>
+
+<section class="band grey" id="tools"><div class="container"><h2>Try the tools</h2>
+<p>Everything runs in your browser. Pick a tool, press an example, or enter your own.</p>
 <div role="tablist" aria-label="Tools">
 <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Signals</button>
 <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">IMDRF codes</button>
@@ -66,8 +88,39 @@ main{padding-top:1.5rem}
 <div id="aeout" aria-live="polite"></div>
 <p class="note">This model missed 9 of 20 events in our small test. Never use it to decide what gets reported.</p>
 </section>
+</div></section>
+
+<section class="band" id="products"><div class="container"><h2>Need this at full scale?</h2>
+<p>These free tools are small demos. The 3Analytics products do this work for safety and regulatory teams.</p>
+<div class="cards">
+<article class="card" style="margin:0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M12 40V28M20 40v-7M36 40v-9"/><path class="hot" d="M28 40V8"/></svg><h3>Signal Management</h3><p>Brings safety data together from many sources, analyzes it in near real time and automates the signal workflow.</p><a href="https://3analytics.com/signals/">About Signal Management</a></article>
+<article class="card" style="margin:0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-4-18-3v28c7-1 13-1 18 3 5-4 11-4 18-3V9c-7-1-13-1-18 3z"/><path class="hot" d="M24 12v28"/></svg><h3>BioMed Literature</h3><p>Monitors literature, removes duplicates and helps extract Individual Case Safety Reports.</p><a href="https://3analytics.com/bio-med-literature/">About BioMed Literature</a></article>
+<article class="card" style="margin:0"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="5"/><path class="hot" d="M11 25h6l3-7 6 14 4-7h7"/></svg><h3>IMDRF Coding</h3><p>Codes medical device complaints with AI, including complaints that contain several allegations.</p><a href="https://3analytics.com/imdrf/">About IMDRF Coding</a></article>
+<article class="card" style="margin:0"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36"/><path class="hot" d="M24 6c-12 11-12 25 0 36 12-11 12-25 0-36z"/></svg><h3>RegIntel</h3><p>Tracks regulatory updates across countries and answers questions through Luna, its AI assistant.</p><a href="https://3analytics.com/regintel/">About RegIntel</a></article>
+</div></div></section>
+
+<section class="call"><div class="container"><div><h2>Talk to our team</h2><p>Tell us about your drug, vaccine or device safety needs.</p></div><a class="btn dark" href="https://3analytics.com/contact/">Contact 3Analytics</a></div></section>
+
+<section class="band grey" id="about"><div class="container"><h2>Who we are</h2>
+<div class="two"><div><h3>Our mission</h3><p>We use artificial intelligence and machine learning to improve safety analytics for drugs, vaccines, medical devices and cosmetics.</p></div>
+<div><h3>How we work</h3><p>We build platforms with AI and natural language processing so that safety teams can make decisions based on data.</p></div>
+<div><h3>Where we help</h3><p><a href="https://3analytics.com/drugs/">Drug safety</a>, <a href="https://3analytics.com/devices/">device compliance</a> and <a href="https://3analytics.com/vaccine/">vaccine safety</a>.</p></div></div></div></section>
+
+<section class="band" id="code"><div class="container"><h2>Use the code yourself</h2>
+<p>Each tool on this page is a separate package that you can read, reuse and change.</p>
+<div class="overflow-auto"><table class="pk"><thead><tr><th>Package</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/bharat3A/open-safety-tools/tree/main/npm/pv-signal">pv-signal</a></td><td>Signal statistics for JavaScript: PRR, ROR, chi-square and IC</td></tr>
+<tr><td><a href="https://github.com/bharat3A/open-safety-tools/tree/main/npm/imdrf-codes">imdrf-codes</a></td><td>Checks and groups IMDRF device codes</td></tr>
+<tr><td><a href="https://github.com/bharat3A/open-safety-tools/tree/main/npm/pv-chat-widget">pv-chat-widget</a></td><td>Website chatbot that flags possible adverse events</td></tr>
+<tr><td><a href="https://github.com/bharat3A/open-safety-tools/tree/main/python">ae-triage</a></td><td>Python text classifier and a triage agent that logs each step</td></tr>
+</tbody></table></div></div></section>
 </main>
-<footer class="container note">Demo and research use only. Not validated for GxP use and not medical advice. MIT licensed; built with Pico CSS and Chart.js, credited in <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>.</footer>
-<pv-chat heading="Toolkit help" greeting="Ask me about signals, IMDRF codes or the triage model."></pv-chat>
+<footer class="foot"><div class="container"><div class="cols">
+<div><img src="logo.png" width="391" height="93" alt="3Analytics"><address>13197, Broken Log Ln, Frisco, TX-75033, US<br><a href="tel:+17329100096">+1-732-910-0096</a><br><a href="mailto:contact@3analytics.com">contact@3analytics.com</a></address></div>
+<div><h3>Products</h3><ul><li><a href="https://3analytics.com/signals/">Signal Management</a></li><li><a href="https://3analytics.com/bio-med-literature/">BioMed Literature</a></li><li><a href="https://3analytics.com/imdrf/">IMDRF Coding</a></li><li><a href="https://3analytics.com/regintel/">RegIntel</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="https://3analytics.com/aboutus/">About us</a></li><li><a href="https://3analytics.com/blog/">Blog</a></li><li><a href="https://3analytics.com/contact/">Contact</a></li><li><a href="https://3analytics.com/terms-of-use/">Terms of use</a></li><li><a href="https://3analytics.com/privacy-policy/">Privacy policy</a></li></ul></div>
+<div><h3>Open source</h3><ul><li><a href="https://github.com/bharat3A/open-safety-tools">GitHub</a></li><li><a href="https://huggingface.co/bharat3analytics/ae-triage-tiny">Hugging Face model</a></li><li><a href="THIRD_PARTY.md">Credits</a></li></ul></div>
+</div><p class="legal">Demo and research use only. Not validated for GxP use and not medical advice. Code is MIT licensed and built with Pico CSS and Chart.js. The 3Analytics name and logo belong to 3Analytics and are not covered by the MIT license.</p></div></footer>
+<pv-chat heading="3Analytics toolkit help" greeting="Ask me about signals, IMDRF codes, the triage model or 3Analytics products."></pv-chat>
 <script src="chart.umd.min.js"></script><script type="module" src="app.js"></script>
 </body></html>

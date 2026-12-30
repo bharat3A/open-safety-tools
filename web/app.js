@@ -57,7 +57,7 @@ $('#sig').onsubmit = async (e) => {
     if (top) {
       $('#chartbox').hidden = false; chart?.destroy();
       chart = new Chart($('#chart'), { type: 'bar',
-        data: { labels: top.results.map((x) => x.term.toLowerCase()), datasets: [{ data: top.results.map((x) => x.count), backgroundColor: '#0b6e6e' }] },
+        data: { labels: top.results.map((x) => x.term.toLowerCase()), datasets: [{ data: top.results.map((x) => x.count), backgroundColor: '#ed193f' }] },
         options: { indexAxis: 'y', maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, title: { display: true, text: `Most reported reactions for ${drug} (reports)` } } } });
     }
   } catch (err) {
@@ -93,5 +93,9 @@ $('pv-chat').faq = [
   { q: 'what is prr', a: 'PRR compares the share of a drug\'s reports that mention an event with the same share for all other drugs. A PRR of 2 means twice the share.' },
   { q: 'imdrf codes', a: 'IMDRF codes describe medical device problems. Paste them into the IMDRF codes tab to check their format.' },
   { q: 'triage model', a: 'It is a tiny demo model that scores whether text describes an adverse event. It misses many events, so a person must always review.' },
+  { q: 'signal management product', a: 'Signal Management brings safety data together and automates the signal workflow. See 3analytics.com/signals.' },
+  { q: 'biomed literature', a: 'BioMed Literature monitors literature and helps extract Individual Case Safety Reports. See 3analytics.com/bio-med-literature.' },
+  { q: 'regintel luna', a: 'RegIntel tracks regulatory updates, and Luna is its AI assistant. See 3analytics.com/regintel.' },
+  { q: '3analytics products', a: 'The products are Signal Management, BioMed Literature, IMDRF Coding and RegIntel. The Products section on this page links to each one.' },
   { q: 'contact 3analytics', a: 'Please visit 3analytics.com to reach the team.' },
 ];
